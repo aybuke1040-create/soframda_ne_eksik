@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:soframda_ne_eksik/core/localization/app_locale_scope.dart';
+import 'package:soframda_ne_eksik/presentation/widgets/anchored_banner_ad.dart';
 
 import '../home/home_screen.dart';
 import '../offers/offers_screen.dart';
@@ -398,14 +399,20 @@ class _MainScreenState extends State<MainScreen> {
         index: _index,
         children: _screens,
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) {
-          setState(() {
-            _index = i;
-          });
-        },
-        destinations: destinations,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnchoredBannerAd(visible: _index < 2),
+          NavigationBar(
+            selectedIndex: _index,
+            onDestinationSelected: (i) {
+              setState(() {
+                _index = i;
+              });
+            },
+            destinations: destinations,
+          ),
+        ],
       ),
     );
   }
