@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-/// A single anchored adaptive banner that can be reused between main tabs.
+/// A compact 320x50 banner that can be reused between main tabs.
 ///
 /// Production ad unit IDs can optionally be overridden at build time:
 ///
@@ -84,7 +84,7 @@ class _AnchoredBannerAdState extends State<AnchoredBannerAd> {
     unawaited(_loadAd(width));
   }
 
-  Future<void> _loadAd(int width) async {
+  Future<void> _loadAd(int _) async {
     final adUnitId = _adUnitId;
     if (adUnitId == null) return;
 
@@ -97,15 +97,8 @@ class _AnchoredBannerAdState extends State<AnchoredBannerAd> {
 
     await previousAd?.dispose();
 
-    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
+    const size = AdSize.banner;
     if (!mounted || generation != _loadGeneration) return;
-
-    if (size == null) {
-      setState(() {
-        _loadFailed = true;
-      });
-      return;
-    }
 
     late final BannerAd bannerAd;
     bannerAd = BannerAd(
